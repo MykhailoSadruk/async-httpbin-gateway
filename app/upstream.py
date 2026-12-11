@@ -1,0 +1,30 @@
+import httpx
+
+
+async def read_json(
+    client: httpx.AsyncClient,
+    method: str,
+    path: str,
+    *,
+    params: list[tuple[str, str]] | None = None,
+    content: bytes | None = None,
+    headers: dict[str, str] | None = None,
+) -> object:
+    response = await client.request(
+        method,
+        path,
+        params=params,
+        content=content,
+        headers=headers,
+    )
+    return response.json()
+
+
+async def read_text(client: httpx.AsyncClient, path: str) -> str:
+    response = await client.get(path)
+    return response.text
+
+
+async def open_stream(client: httpx.AsyncClient, path: str) -> httpx.Response:
+    request = client.build_request("GET", path)
+    return await client.send(request, stream=True)
