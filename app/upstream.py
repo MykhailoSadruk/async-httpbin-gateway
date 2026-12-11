@@ -27,4 +27,9 @@ async def read_text(client: httpx.AsyncClient, path: str) -> str:
 
 async def open_stream(client: httpx.AsyncClient, path: str) -> httpx.Response:
     request = client.build_request("GET", path)
-    return await client.send(request, stream=True)
+    response = await client.send(request, stream=True)
+    if response.status_code < 200 or response.status_code >= 300:
+        status_code = response.status_code
+        await response.aclose()
+        return httpx.Response(status_code=status_code)
+    return response
