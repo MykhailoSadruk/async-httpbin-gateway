@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 type JsonValue = dict[str, JsonValue] | list[JsonValue] | str | bool | int | float | None
@@ -12,3 +14,7 @@ class GetResult(BaseModel):
 class PostResult(BaseModel):
     form: JsonValue
     origin: str
+
+
+class HealthStatus(BaseModel):
+    status: Literal["ok"]
