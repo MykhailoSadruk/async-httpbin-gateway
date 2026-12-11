@@ -20,8 +20,11 @@ class StreamOperation:
             )
 
             async def chunks():
-                async for chunk in upstream_response.aiter_bytes():
-                    yield chunk
+                try:
+                    async for chunk in upstream_response.aiter_bytes():
+                        yield chunk
+                finally:
+                    await upstream_response.aclose()
 
             return StreamingResponse(
                 chunks(),
